@@ -1,0 +1,30 @@
+services:
+  lrp-relay:
+    build: .
+    image: lrp-relay:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - lrp-data:/data
+    environment:
+      # Required: the watch-only descriptor to follow. No spend authority is needed
+      # or wanted — this is a view key.
+      LRP_DESCRIPTOR: "${LRP_DESCRIPTOR:?set LRP_DESCRIPTOR in .env}"
+
+      LRP_NETWORK: "${LRP_NETWORK:-testnet}"
+      # Defaults to Blockstream's server for the chosen network.
+      LRP_ELECTRUM_URL: "${LRP_ELECTRUM_URL:-}"
+      LRP_ELECTRUM_TLS: "${LRP_ELECTRUM_TLS:-}"
+
+      # Comma-separated relays to forward to. Empty means serve locally only.
+      LRP_RELAYS: "${LRP_RELAYS:-}"
+      LRP_SERVE_RELAY: "${LRP_SERVE_RELAY:-true}"
+
+      LRP_POLL_INTERVAL_SECS: "${LRP_POLL_INTERVAL_SECS:-30}"
+      # Publishing is irreversible, so wait for depth before emitting.
+      LRP_CONFIRMATIONS: "${LRP_CONFIRMATIONS:-2}"
+      RUST_LOG: "${RUST_LOG:-info}"
+
+volumes:
+  lrp-data:

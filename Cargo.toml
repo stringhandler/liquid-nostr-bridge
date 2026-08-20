@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = ["crates/lrp-core", "crates/lrp-cli", "crates/lrp-relay"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+lrp-core = { path = "crates/lrp-core" }
+
+# The rangeproof layer. `elements` is pinned to the version LWK resolves to, so the
+# core crate and the wallet crates agree on types.
+elements = "0.25"
+
+lwk_wollet = { version = "0.19", default-features = false, features = ["electrum"] }
+lwk_signer = { version = "0.19", default-features = false }
+lwk_common = { version = "0.19", default-features = false }
+
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+dotenvy = "0.15"
+env_logger = "0.11"
+hex = "0.4"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Relay service
+nostr = "0.44"
+nostr-sdk = "0.44"
+nostr-relay-builder = "0.44"
+rusqlite = { version = "0.40", features = ["bundled"] }
+# Only for installing the process-level crypto provider; see main.rs. Both `ring`
+# and `aws-lc-rs` end up enabled on the shared rustls build (electrum-client picks
+# ring, tokio-tungstenite pulls rustls' defaults), and rustls will not guess.
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+tokio = { version = "1", features = ["full"] }

@@ -1,0 +1,8 @@
+/target
+/data
+/data-testnet
+
+.env
+
+# Notes about this machine and how to work in this repo, not part of the project.
+CLAUDE.md

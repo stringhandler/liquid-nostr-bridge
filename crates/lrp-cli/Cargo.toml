@@ -1,0 +1,24 @@
+[package]
+name = "lrp-cli"
+description = "CLI that embeds messages into Liquid rangeproofs and reads them back"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lrp-cli"
+path = "src/main.rs"
+
+[dependencies]
+lrp-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+elements.workspace = true
+env_logger.workspace = true
+hex.workspace = true
+lwk_common.workspace = true
+lwk_signer.workspace = true
+lwk_wollet.workspace = true
+nostr.workspace = true
+serde.workspace = true
+serde_json.workspace = true

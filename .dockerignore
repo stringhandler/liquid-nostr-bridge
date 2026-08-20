@@ -1,0 +1,7 @@
+target
+data
+data-testnet
+.env
+.git
+.jj
+**/*.md
